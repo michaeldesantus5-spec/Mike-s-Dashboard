@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Home</title>
+<meta http-equiv="Cache-Control" content="no-store">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<style>
+body{margin:0;font-family:Arial;background:#111;color:white;}
+.sidebar{
+  position:fixed;width:180px;height:100%;
+  background:#222;padding:15px;
+}
+.nav{
+  display:block;color:white;text-decoration:none;
+  margin:15px 0;padding:8px;border-radius:5px;
+}
+.nav.active{background:#00bfff;color:black;font-weight:bold;}
+button{
+  background:red;color:white;border:none;
+  padding:10px;border-radius:5px;width:100%;
+}
+.content{margin-left:200px;padding:20px;}
+</style>
+
+<script>
+if(localStorage.getItem("isLoggedIn")!=="true"){
+  window.location.replace("login.html");
+}
+function logout(){
+  localStorage.removeItem("isLoggedIn");
+  window.location.replace("login.html");
+}
+window.onload=()=>{
+  document.querySelectorAll(".nav").forEach(a=>{
+    if(a.href.includes("home.html")) a.classList.add("active");
+  });
+}
+</script>
+</head>
+
+<body>
+<div class="sidebar">
+<h3>Menu</h3>
+<a href="home.html" class="nav">Home</a>
+<a href="games.html" class="nav">Games</a>
+<a href="settings.html" class="nav">Settings</a>
+<a href="profile.html" class="nav">Profile</a>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="content">
+  <h1>Dashboard 🏠</h1>
+
+  <div style="display:flex;gap:20px;flex-wrap:wrap;">
+    <div style="background:#222;padding:20px;border-radius:10px;width:200px;">
+      <h3>Games Played</h3>
+      <p style="font-size:24px;">12</p>
+    </div>
+
+    <div style="background:#222;padding:20px;border-radius:10px;width:200px;">
+      <h3>Achievements</h3>
+      <p style="font-size:24px;">4</p>
+    </div>
+
+    <div style="background:#222;padding:20px;border-radius:10px;width:200px;">
+      <h3>Status</h3>
+      <p style="color:lime;">Online</p>
+    </div>
+  </div>
+
+  <p style="margin-top:20px;">
+    Welcome back, <b><script>document.write(localStorage.getItem("user"))</script></b> 👋
+  </p>
+</div>
+
+</body>
+</html>

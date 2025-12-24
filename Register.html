@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Register</title>
+<style>
+body{
+  margin:0;font-family:Arial;
+  background:#222;color:white;
+  display:flex;justify-content:center;align-items:center;
+  height:100vh;
+}
+.box{
+  background:#333;padding:30px;
+  width:300px;border-radius:10px;
+}
+input,button{
+  width:100%;padding:10px;margin:8px 0;
+  border:none;border-radius:5px;
+}
+button{background:#00ff7f;cursor:pointer;}
+#strength{font-size:14px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Register</h2>
+<input id="user" placeholder="Username">
+<input id="pass" type="password" placeholder="Password" onkeyup="check()">
+<div id="strength"></div>
+<button onclick="register()">Register</button>
+</div>
+
+<script>
+function check(){
+  let p=pass.value;
+  if(p.length<6){
+    strength.innerText="Weak ❌";strength.style.color="red";
+  }else if(/[A-Z]/.test(p)&&/[0-9]/.test(p)){
+    strength.innerText="Strong ✅";strength.style.color="lime";
+  }else{
+    strength.innerText="Medium ⚠️";strength.style.color="orange";
+  }
+}
+function register(){
+  localStorage.setItem("user",user.value);
+  localStorage.setItem("pass",pass.value);
+  alert("Registered!");
+  window.location="login.html";
+}
+</script>
+</body>
+</html>

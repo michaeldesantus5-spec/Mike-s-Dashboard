@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Settings</title>
+<meta http-equiv="Cache-Control" content="no-store">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+
+<style>
+body{margin:0;font-family:Arial;background:#111;color:white;}
+.sidebar{position:fixed;width:180px;height:100%;background:#222;padding:15px;}
+.nav{display:block;color:white;text-decoration:none;margin:15px 0;padding:8px;border-radius:5px;}
+.nav.active{background:#00bfff;color:black;font-weight:bold;}
+button{background:red;color:white;border:none;padding:10px;border-radius:5px;width:100%;}
+.content{margin-left:200px;padding:20px;}
+</style>
+
+<script>
+if(localStorage.getItem("isLoggedIn")!=="true"){
+  window.location.replace("login.html");
+}
+function logout(){
+  localStorage.removeItem("isLoggedIn");
+  window.location.replace("login.html");
+}
+window.onload=()=>{
+  document.querySelectorAll(".nav")[2].classList.add("active");
+}
+</script>
+</head>
+
+<body>
+<div class="sidebar">
+<h3>Menu</h3>
+<a href="home.html" class="nav">Home</a>
+<a href="games.html" class="nav">Games</a>
+<a href="settings.html" class="nav">Settings</a>
+<a href="profile.html" class="nav">Profile</a>
+<button onclick="logout()">Logout</button>
+</div>
+
+<div class="content">
+  <h1>Settings ⚙️</h1>
+
+  <h3>Theme</h3>
+  <button onclick="document.body.style.background='#000'">Dark</button>
+  <button onclick="document.body.style.background='#f4f4f4'; document.body.style.color='#000'">
+    Light
+  </button>
+
+  <h3 style="margin-top:20px;">Account</h3>
+  <button onclick="clearData()" style="background:orange;">Clear Data</button>
+
+  <script>
+    function clearData(){
+      if(confirm("Clear all saved data?")){
+        localStorage.clear();
+        window.location.replace("login.html");
+      }
+    }
+  </script>
+</div>
+
+</body>
+</html>
